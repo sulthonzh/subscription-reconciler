@@ -48,6 +48,9 @@ jobs:
         run: |
           COVERAGE=$(go tool cover -func=coverage.out | grep total | awk '{print $3}' | tr -d '%')
           echo "Total coverage: ${COVERAGE}%"
+          case "$COVERAGE" in
+            ''|*[!0-9.]*) echo "Coverage value '$COVERAGE' is not a number"; exit 1 ;;
+          esac
           PASS=$(awk -v c="$COVERAGE" 'BEGIN {print (c >= 99) ? 1 : 0}')
           if [ "$PASS" -ne 1 ]; then
             echo "Coverage ${COVERAGE}% is below 99% threshold"
