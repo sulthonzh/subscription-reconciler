@@ -3,6 +3,7 @@
 Premium entitlement reconciler for multi-channel subscription management. Ingests signals from in-app store (webhooks), mobile carrier (polling), and third-party marketplace (bulk revoke) to maintain canonical premium access state per user.
 
 <p align="center">
+  <a href="https://github.com/sulthonzh/subscription-reconciler/actions/workflows/ci.yml"><img src="https://github.com/sulthonzh/subscription-reconciler/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
   <img src="https://img.shields.io/badge/Go-1.26.2-00ADD8?logo=go&style=flat-square" alt="Go Version">
   <img src="https://img.shields.io/badge/SQLite-pure%20Go-003B57?logo=sqlite&style=flat-square" alt="SQLite">
   <img src="https://img.shields.io/badge/docker-ready-2496ED?logo=docker&style=flat-square" alt="Docker">
@@ -883,7 +884,6 @@ The server handles `SIGINT`/`SIGTERM` for graceful shutdown:
 ├── migrations/
 │   ├── 001_create_tables.up.sql    # Reference SQL (not used at runtime)
 │   └── 001_create_tables.down.sql  # Reference SQL (not used at runtime)
-├── docs/                             # Local reference only (not tracked)
 ├── Dockerfile                       # Multi-stage Alpine build
 ├── Dockerfile.mock                  # Mock carrier API server
 ├── docker-compose.yml               # Reconciler + mock carrier
