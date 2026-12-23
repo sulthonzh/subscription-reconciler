@@ -19,7 +19,7 @@ env:
 jobs:
   lint:
     name: Lint
-    runs-on: [self-hosted, svr1]
+    runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
@@ -34,7 +34,7 @@ jobs:
 
   test:
     name: Test
-    runs-on: [self-hosted, svr1]
+    runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
@@ -48,7 +48,10 @@ jobs:
         run: |
           COVERAGE=$(go tool cover -func=coverage.out | grep total | awk '{print $3}' | tr -d '%')
           echo "Total coverage: ${COVERAGE}%"
-          PASS=$(echo "$COVERAGE >= 99" | bc -l)
+          case "$COVERAGE" in
+            ''|*[!0-9.]*) echo "Coverage value '$COVERAGE' is not a number"; exit 1 ;;
+          esac
+          PASS=$(awk -v c="$COVERAGE" 'BEGIN {print (c >= 99) ? 1 : 0}')
           if [ "$PASS" -ne 1 ]; then
             echo "Coverage ${COVERAGE}% is below 99% threshold"
             exit 1
@@ -63,7 +66,7 @@ jobs:
 
   build:
     name: Build
-    runs-on: [self-hosted, svr1]
+    runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
@@ -78,7 +81,7 @@ jobs:
 
   docker:
     name: Docker Build
-    runs-on: [self-hosted, svr1]
+    runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
@@ -107,7 +110,7 @@ jobs:
 
   vet:
     name: Vet
-    runs-on: [self-hosted, svr1]
+    runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
